@@ -1,0 +1,804 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feranmi | Graphic Designer & Frontend Developer</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+       
+        :root {
+            --green: #008753;    /* Nigerian Green */
+            --gold: #F2A900;     /* Gold Accent */
+            --blue: #118AB2;     /* Tech Blue */
+            --white: #FFFFFF;
+            --black: #000000;
+            --gray: #6C757D;
+        }
+       
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--black);
+            background: #f8f9fa;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+       
+        /* ===== HEADER ===== */
+        header {
+            background: var(--green);
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+       
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 1rem;
+        }
+       
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(to right, var(--white), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+       
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+       
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            padding: 0.5rem;
+        }
+       
+        .nav-links a:hover {
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+       
+        /* ===== HERO ===== */
+        .hero {
+            text-align: center;
+            padding: 4rem 1rem;
+            background: linear-gradient(135deg, #00875311, #118AB211);
+            border-radius: 0 0 20px 20px;
+            margin: 1rem 0;
+        }
+       
+        .hero h1 {
+            font-size: 2.5rem;
+            color: var(--green);
+            margin-bottom: 1rem;
+        }
+       
+        .hero h2 {
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+       
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            color: var(--gray);
+        }
+       
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            margin: 0.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            border: 2px solid transparent;
+        }
+       
+        .btn-primary {
+            background: var(--green);
+            color: var(--white);
+        }
+       
+        .btn-primary:hover {
+            background: transparent;
+            border-color: var(--green);
+            color: var(--green);
+            transform: translateY(-3px);
+        }
+       
+        .btn-secondary {
+            background: var(--gold);
+            color: var(--black);
+        }
+       
+        .btn-secondary:hover {
+            background: transparent;
+            border-color: var(--gold);
+            color: var(--black);
+            transform: translateY(-3px);
+        }
+       
+        /* ===== PROJECTS ===== */
+        .projects {
+            padding: 3rem 1rem;
+        }
+       
+        .section-title {
+            text-align: center;
+            color: var(--green);
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+       
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 1rem;
+        }
+       
+        .project-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+       
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+       
+        .project-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--green), var(--blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 3rem;
+            position: relative;
+        }
+       
+        .project-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--gold);
+            color: var(--black);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+       
+        .project-content {
+            padding: 1.5rem;
+        }
+       
+        .project-content h3 {
+            color: var(--green);
+            margin-bottom: 0.5rem;
+        }
+       
+        .project-tags {
+            margin-top: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+       
+        .tag {
+            background: #e9f7ef;
+            color: var(--green);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+       
+        /* ===== SKILLS ===== */
+        .skills {
+            padding: 3rem 1rem;
+            background: #f8f9fa;
+            border-radius: 20px;
+            margin: 2rem 0;
+        }
+       
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 1rem;
+        }
+       
+        .skill-category h3 {
+            color: var(--green);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+       
+        .skill-item {
+            margin-bottom: 1rem;
+        }
+       
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+       
+        .skill-bar {
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+       
+        .skill-level {
+            height: 100%;
+            background: linear-gradient(90deg, var(--green), var(--blue));
+            border-radius: 4px;
+        }
+       
+        /* ===== CONTACT ===== */
+        .contact {
+            padding: 3rem 1rem;
+            background: var(--green);
+            color: var(--white);
+            border-radius: 20px;
+            margin: 2rem 0;
+        }
+       
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 1rem;
+        }
+       
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+       
+        .contact-icon {
+            background: var(--gold);
+            color: var(--black);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+       
+        /* ===== FOOTER ===== */
+        footer {
+            background: #222;
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+            border-radius: 20px 20px 0 0;
+        }
+       
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+       
+        .social-links a {
+            color: var(--white);
+            font-size: 1.5rem;
+            transition: 0.3s;
+        }
+       
+        .social-links a:hover {
+            color: var(--gold);
+            transform: translateY(-3px);
+        }
+       
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+           
+            .hero h1 {
+                font-size: 2rem;
+            }
+           
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+           
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+       
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">FERANMI</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>Hello, I'm Feranmi</h1>
+        <h2>Graphic Designer & Frontend Developer</h2>
+        <p>Crafting visually stunning, user-friendly digital experiences from Nigeria. I blend creative design with clean code to build memorable brands and interfaces.</p>
+       
+        <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">View My Work</a>
+            <a href="#contact" class="btn btn-secondary">Hire Me</a>
+        </div>
+       
+        <p style="margin-top: 2rem; color: var(--gray);">
+            📍 Lagos, Nigeria | 📧 olawoleferanmi48@gmail.com | 📱 08123721449
+        </p>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="projects">
+        <h2 class="section-title">Featured Projects</h2>
+       
+        <div class="projects-grid">
+            <!-- Project 1 -->
+            <div class="project-card">
+                <div class="project-image">
+                    <span class="project-badge">Featured</span>
+                    👑
+                </div>
+                <div class="project-content">
+                    <h3>Beloved Luxury Scent</h3>
+                    <p>High-end perfume e-commerce website with 3D product visualization and elegant animations.</p>
+                    <div class="project-tags">
+                        <span class="tag">E-commerce</span>
+                        <span class="tag">UI/UX Design</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">CSS Animations</span>
+                    </div>
+                </div>
+            </div>
+           
+            <!-- Project 2 -->
+            <div class="project-card">
+                <div class="project-image">
+                    <span class="project-badge">Design</span>
+                    🎨
+                </div>
+                <div class="project-content">
+                    <h3>NovaTech Brand Identity</h3>
+                    <p>Complete brand identity including logo, color palette, and brand guidelines for a tech startup.</p>
+                    <div class="project-tags">
+                        <span class="tag">Logo Design</span>
+                        <span class="tag">Brand Guidelines</span>
+                        <span class="tag">Adobe Suite</span>
+                    </div>
+                </div>
+            </div>
+           
+            <!-- Project 3 -->
+            <div class="project-card">
+                <div class="project-image">
+                    <span class="project-badge">Development</span>
+                    🛒
+                </div>
+                <div class="project-content">
+                    <h3>EcoShop E-commerce</h3>
+                    <p>Responsive e-commerce website with modern UI, smooth animations, and Bootstrap integration.</p>
+                    <div class="project-tags">
+                        <span class="tag">HTML/CSS</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Bootstrap</span>
+                    </div>
+                </div>
+            </div>
+           
+            <!-- Project 4 -->
+            <div class="project-card">
+                <div class="project-image">
+                    <span class="project-badge">Print</span>
+                    📇
+                </div>
+                <div class="project-content">
+                    <h3>UrbanPrint Business Cards</h3>
+                    <p>Premium business card designs with unique finishes including spot UV and embossing.</p>
+                    <div class="project-tags">
+                        <span class="tag">Print Design</span>
+                        <span class="tag">Illustrator</span>
+                        <span class="tag">Premium Finish</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="skills">
+        <h2 class="section-title">My Skills</h2>
+       
+        <div class="skills-grid">
+            <!-- Design Skills -->
+            <div class="skill-category">
+                <h3>🎨 Design Skills</h3>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Logo & Branding</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width: 95%;"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Print Design</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width: 90%;"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Flyer Design</span>
+                        <span>88%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width: 88%;"></div>
+                    </div>
+                </div>
+            </div>
+           
+            <!-- Development Skills -->
+            <div class="skill-category">
+                <h3>💻 Development Skills</h3>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>HTML5/CSS3</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width: 95%;"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>JavaScript</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width: 85%;"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Bootstrap</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width: 90%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+        <h2 class="section-title" style="color: white;">Contact Me</h2>
+       
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div>
+                        <h4>Email</h4>
+                        <p>olawoleferanmi48@gmail.com</p>
+                    </div>
+                </div>
+               
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <div>
+                        <h4>Phone</h4>
+                        <p>+234 812 372 1449</p>
+                    </div>
+                </div>
+               
+                <div class="contact-item">
+                    <div class="contact-icon">💼</div>
+                    <div>
+                        <h4>Availability</h4>
+                        <p>Available for freelance projects</p>
+                    </div>
+                </div>
+               
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div>
+                        <h4>Location</h4>
+                        <p>Lagos, Nigeria</p>
+                    </div>
+                </div>
+            </div>
+           
+            <div class="contact-form">
+                <form id="contactForm" style="background: white; padding: 2rem; border-radius: 10px;">
+                    <div style="margin-bottom: 1rem;">
+                        <input type="text" placeholder="Your Name" required style="width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 5px;">
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <input type="email" placeholder="Your Email" required style="width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 5px;">
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <textarea placeholder="Your Message" rows="5" required style="width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 5px;"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h3>Connect With Me</h3>
+       
+        <div class="social-links">
+            <a href="https://github.com/Ferosky" title="GitHub">💻</a>
+            <a href="https://instagram.com/IAMTHATBLACKBOI" title="Instagram">📸</a>
+            <a href="https://twitter.com/defiboy07" title="Twitter">🐦</a>
+            <a href="https://facebook.com/Ferosky" title="Facebook">👍</a>
+        </div>
+       
+        <p>© <span id="currentYear">2024</span> Feranmi. All rights reserved.</p>
+        <p style="color: var(--gold); margin-top: 1rem;">Made with ❤️ from Nigeria 🇳🇬</p>
+    </footer>
+
+    <script>
+        // Simple JavaScript for functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Feranmi Portfolio Loaded!');
+           
+            // Set current year
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+           
+            // Smooth scroll for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                   
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                       
+                        // Update active nav link
+                        document.querySelectorAll('.nav-links a').forEach(link => {
+                            link.style.color = 'white';
+                        });
+                        this.style.color = '#F2A900';
+                    }
+                });
+            });
+           
+            // Contact form submission
+            const contactForm = document.getElementById('contactForm');
+            if(contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                   
+                    const submitBtn = this.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.textContent;
+                   
+                    // Show loading state
+                    submitBtn.textContent = 'Sending...';
+                    submitBtn.disabled = true;
+                   
+                    // Simulate sending
+                    setTimeout(() => {
+                        // Show success
+                        submitBtn.textContent = 'Message Sent! ✓';
+                        submitBtn.style.background = '#06D6A0';
+                       
+                        // Reset form
+                        contactForm.reset();
+                       
+                        // Reset button after 3 seconds
+                        setTimeout(() => {
+                            submitBtn.textContent = originalText;
+                            submitBtn.disabled = false;
+                            submitBtn.style.background = '';
+                        }, 3000);
+                    }, 2000);
+                });
+            }
+           
+            // Animate skill bars on scroll
+            function animateSkillBars() {
+                const skillBars = document.querySelectorAll('.skill-level');
+                skillBars.forEach(bar => {
+                    const width = bar.style.width;
+                    bar.style.width = '0';
+                    setTimeout(() => {
+                        bar.style.width = width;
+                        bar.style.transition = 'width 1.5s ease-in-out';
+                    }, 500);
+                });
+            }
+           
+            // Check when skills section is visible
+            const skillsSection = document.getElementById('skills');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        animateSkillBars();
+                    }
+                });
+            }, { threshold: 0.5 });
+           
+            if(skillsSection) {
+                observer.observe(skillsSection);
+            }
+           
+            // Simple theme toggle
+            const themeToggle = document.createElement('button');
+            themeToggle.innerHTML = '🌙';
+            themeToggle.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                background: #008753;
+                color: white;
+                border: none;
+                cursor: pointer;
+                font-size: 1.5rem;
+                z-index: 1000;
+                box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            `;
+           
+            themeToggle.addEventListener('click', () => {
+                if(document.body.style.backgroundColor === 'rgb(33, 37, 41)') {
+                    // Switch to light mode
+                    document.body.style.backgroundColor = '';
+                    document.body.style.color = '';
+                    themeToggle.innerHTML = '🌙';
+                    themeToggle.style.background = '#008753';
+                } else {
+                    // Switch to dark mode
+                    document.body.style.backgroundColor = '#212529';
+                    document.body.style.color = 'white';
+                    themeToggle.innerHTML = '☀️';
+                    themeToggle.style.background = '#F2A900';
+                    themeToggle.style.color = '#000';
+                }
+            });
+           
+            document.body.appendChild(themeToggle);
+           
+            // Add hover effect to project cards
+            document.querySelectorAll('.project-card').forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-10px) scale(1.02)';
+                });
+               
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+           
+            // Simple mobile menu toggle
+            const menuToggle = document.createElement('button');
+            menuToggle.innerHTML = '☰';
+            menuToggle.style.cssText = `
+                display: none;
+                position: absolute;
+                right: 1rem;
+                top: 1rem;
+                background: transparent;
+                border: 2px solid white;
+                color: white;
+                width: 40px;
+                height: 40px;
+                border-radius: 5px;
+                font-size: 1.5rem;
+                cursor: pointer;
+                z-index: 101;
+            `;
+           
+            document.querySelector('header').appendChild(menuToggle);
+           
+            // Show/hide mobile menu
+            menuToggle.addEventListener('click', () => {
+                const navLinks = document.querySelector('.nav-links');
+                if(navLinks.style.display === 'flex') {
+                    navLinks.style.display = 'none';
+                } else {
+                    navLinks.style.display = 'flex';
+                    navLinks.style.flexDirection = 'column';
+                    navLinks.style.position = 'absolute';
+                    navLinks.style.top = '100%';
+                    navLinks.style.left = '0';
+                    navLinks.style.right = '0';
+                    navLinks.style.background = '#008753';
+                    navLinks.style.padding = '1rem';
+                    navLinks.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+                }
+            });
+           
+            // Hide menu on resize
+            window.addEventListener('resize', () => {
+                const navLinks = document.querySelector('.nav-links');
+                if(window.innerWidth > 768) {
+                    navLinks.style.display = '';
+                    menuToggle.style.display = 'none';
+                } else {
+                    menuToggle.style.display = 'block';
+                    navLinks.style.display = 'none';
+                }
+            });
+           
+            // Initialize mobile menu
+            if(window.innerWidth <= 768) {
+                menuToggle.style.display = 'block';
+                document.querySelector('.nav-links').style.display = 'none';
+            }
+           
+            // Success message
+            setTimeout(() => {
+                console.log('✅ Portfolio fully functional!');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
